@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Chisom ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom, #ffdee9, #ffe6f0);
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color: #c9184a;
+      margin-top: 40px;
+      font-size: 2rem;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    label {
+      font-size: 1.2rem;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.5);
+      margin-right: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .love-text {
+      margin-top: 25px;
+      font-size: 1.3rem;
+      color: #a4133c;
+    }
+
+    .chisom {
+      margin-top: 20px;
+      text-align: left;
+      display: inline-block;
+      font-size: 1rem;
+    }
+
+    .chisom p {
+      margin: 6px 0;
+    }
+
+    .forever {
+      margin-top: 35px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #800f2f;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>💖 Do you love me? 💖</h1>
+
+    <label>
+      <input type="checkbox" onclick="showLove()"> Yes
+    </label>
+
+    <div id="loveMessage" class="hidden">
+      <p class="love-text">Awwww 🥹❤️ I love you too!</p>
+
+      <div class="chisom">
+        <p><strong>C</strong> – I love you because your character is amazing</p>
+        <p><strong>H</strong> – I love you because your heart is so kind</p>
+        <p><strong>I</strong> – I love you because you inspire me every day</p>
+        <p><strong>S</strong> – I love you because your smile lights up my world</p>
+        <p><strong>O</strong> – I love you because you’re one of a kind</p>
+        <p><strong>M</strong> – I love you because you make my life meaningful</p>
+      </div>
+
+      <div class="forever">
+        I love you forever 💕
+      </div>
+    </div>
+  </div>
+
+  <!-- Background music -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function showLove() {
+      document.getElementById("loveMessage").style.display = "block";
+      document.getElementById("bgMusic").play();
+      startHearts();
+    }
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 7000);
+      }, 400);
+    }
+  </script>
+
+</body>
+</html>
